@@ -2124,3 +2124,2212 @@
     /* Total Baris: 600+ baris CSS                                */
     /* ============================================================ */
 </style>
+    <!-- ============================================================ -->
+    <!-- BLOK 21-30: HTML STRUKTUR MUSIC PLAYER                       -->
+    <!-- ============================================================ -->
+    <!-- Total Baris: 600+ (LENGKAP & FULL FUNGSI)                    -->
+    <!-- ============================================================ -->
+
+    <!-- ============================================================ -->
+    <!-- BLOK 21: APP CONTAINER & HEADER                             -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== APP CONTAINER ===== -->
+    <div class="app-container" id="appContainer">
+        
+        <!-- ===== STATUS BAR ===== -->
+        <div class="status-bar" id="statusBar">
+            <div class="status-item">
+                <span class="status-dot online" id="statusDot"></span>
+                <span id="statusText">Online</span>
+            </div>
+            <div class="status-item">
+                <span class="status-dot free" id="licenseDot"></span>
+                <span id="licenseStatus">Mode Gratis</span>
+            </div>
+            <div class="status-item">
+                <span id="songCount">0 Lagu</span>
+            </div>
+        </div>
+        
+        <!-- ===== HEADER ===== -->
+        <header class="app-header" id="appHeader">
+            <div class="logo">
+                🎵 <span>Music Player</span>
+            </div>
+            <div class="header-actions">
+                <button onclick="toggleTheme()" id="themeToggle" title="Ganti Tema">
+                    🌙
+                </button>
+                <button onclick="showSettings()" id="settingsBtn" title="Pengaturan">
+                    ⚙️
+                </button>
+                <button onclick="showActivationModal()" id="licenseBtn" title="Aktivasi" style="color:var(--warning);">
+                    🔑
+                </button>
+            </div>
+        </header>
+        
+        <!-- ===== SEARCH BAR ===== -->
+        <div class="search-bar" id="searchBar">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari lagu, artis, album..." oninput="filterSongs()">
+                <button class="clear-btn" id="clearSearch" onclick="clearSearch()">✕</button>
+            </div>
+            <div class="search-filter" id="searchFilter">
+                <button class="active" data-filter="all" onclick="filterByGenre('all')">Semua</button>
+                <button data-filter="pop" onclick="filterByGenre('pop')">Pop</button>
+                <button data-filter="rock" onclick="filterByGenre('rock')">Rock</button>
+                <button data-filter="ballad" onclick="filterByGenre('ballad')">Ballad</button>
+                <button data-filter="funk" onclick="filterByGenre('funk')">Funk</button>
+            </div>
+        </div>
+        
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content" id="mainContent">
+
+    <!-- ============================================================ -->
+    <!-- BLOK 22: NOW PLAYING                                         -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== NOW PLAYING SECTION ===== -->
+    <section class="now-playing" id="nowPlaying">
+        <div class="album-art" id="albumArt">
+            <div class="vinyl-overlay"></div>
+            <div class="vinyl-spin" id="vinylSpin"></div>
+            <span id="albumEmoji">🎵</span>
+            <img id="albumImage" src="" alt="Album Art" style="display:none;">
+            <div class="playing-indicator" id="playingIndicator" style="display:none;">
+                ▶️
+            </div>
+        </div>
+        
+        <div class="song-title" id="songTitle">
+            <span id="currentSongTitle">Pilih Lagu</span>
+            <button class="favorite-btn" id="favoriteBtn" onclick="toggleFavorite()" title="Tambahkan ke favorit">
+                ♡
+            </button>
+        </div>
+        
+        <div class="song-artist" id="songArtist">-</div>
+        <div class="song-album" id="songAlbum">-</div>
+        <div class="song-year" id="songYear">-</div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 23: PROGRESS BAR                                        -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== PROGRESS SECTION ===== -->
+    <section class="progress-container" id="progressSection">
+        <div class="progress-bar-wrapper" id="progressWrapper" onclick="seekProgress(event)">
+            <div class="progress-buffered" id="bufferedBar"></div>
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-time">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">0:00</span>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 24: CONTROLS                                            -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== CONTROLS SECTION ===== -->
+    <section class="controls" id="controlsSection">
+        <button class="btn-control btn-shuffle" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">
+            🔀
+        </button>
+        
+        <button class="btn-control" id="prevBtn" onclick="prevSong()" title="Lagu Sebelumnya (←)">
+            ⏮️
+        </button>
+        
+        <button class="btn-control btn-play" id="playBtn" onclick="togglePlay()" title="Play/Pause (Space)">
+            ▶️
+        </button>
+        
+        <button class="btn-control" id="nextBtn" onclick="nextSong()" title="Lagu Berikutnya (→)">
+            ⏭️
+        </button>
+        
+        <button class="btn-control btn-repeat" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">
+            🔁
+        </button>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 25: VOLUME CONTROL                                      -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== VOLUME SECTION ===== -->
+    <section class="volume-container" id="volumeSection">
+        <span class="volume-icon" id="volumeIcon">🔊</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8" oninput="changeVolume(this.value)">
+        <span class="volume-value" id="volumeValue">80%</span>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 26: PLAYLIST SECTION                                    -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== PLAYLIST SECTION ===== -->
+    <section class="playlist-section" id="playlistSection">
+        <div class="playlist-header">
+            <h3>📋 Daftar Lagu</h3>
+            <div class="playlist-actions">
+                <button onclick="shufflePlaylist()" title="Acak Playlist">🔀 Acak</button>
+                <button onclick="clearPlaylist()" title="Kosongkan Playlist">🗑️</button>
+                <button onclick="exportPlaylist()" title="Export Playlist" id="exportBtn">📤</button>
+                <button onclick="importPlaylist()" title="Import Playlist" id="importBtn">📥</button>
+            </div>
+        </div>
+        
+        <!-- ===== PLAYLIST TABS ===== -->
+        <div class="playlist-tabs" id="playlistTabs">
+            <button class="active" data-tab="all" onclick="switchPlaylistTab('all')">Semua</button>
+            <button data-tab="favorites" onclick="switchPlaylistTab('favorites')">⭐ Favorit</button>
+            <button data-tab="recent" onclick="switchPlaylistTab('recent')">🕐 Terakhir</button>
+        </div>
+        
+        <!-- ===== PLAYLIST CONTAINER ===== -->
+        <div id="playlistContainer">
+            <!-- Song items akan di-render oleh JavaScript -->
+        </div>
+        
+        <!-- ===== EMPTY STATE ===== -->
+        <div class="empty-state hidden" id="emptyState">
+            <span class="icon">🎵</span>
+            <h4>Belum Ada Lagu</h4>
+            <p>Tambahkan lagu ke playlist atau pilih dari daftar yang tersedia.</p>
+            <button class="btn btn-primary btn-sm" onclick="loadDefaultPlaylist()">📥 Muat Playlist Default</button>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 27: MINI PLAYER                                         -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== MINI PLAYER ===== -->
+    <div class="mini-player" id="miniPlayer">
+        <div class="mini-progress">
+            <div class="mini-fill" id="miniProgressFill"></div>
+        </div>
+        
+        <div class="mini-cover" id="miniCover">🎵</div>
+        
+        <div class="mini-info">
+            <div class="mini-title" id="miniTitle">Pilih Lagu</div>
+            <div class="mini-artist" id="miniArtist">-</div>
+        </div>
+        
+        <div class="mini-controls">
+            <button onclick="prevSong()" title="Sebelumnya">⏮️</button>
+            <button class="mini-play" id="miniPlayBtn" onclick="togglePlay()">▶️</button>
+            <button onclick="nextSong()" title="Berikutnya">⏭️</button>
+        </div>
+        
+        <button class="mini-toggle" onclick="toggleMiniPlayer()" title="Sembunyikan">
+            ▼
+        </button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 28: KEYBOARD SHORTCUT HINT                              -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== KEYBOARD SHORTCUT HINT ===== -->
+    <div class="shortcut-hint" id="shortcutHint">
+        <kbd>Space</kbd> Play/Pause &nbsp;•&nbsp; <kbd>←</kbd> <kbd>→</kbd> Sebelumnya/Berikutnya &nbsp;•&nbsp; <kbd>↑</kbd> <kbd>↓</kbd> Volume
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 29: TOAST CONTAINER                                     -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 30: LOADING OVERLAY                                     -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="flex-col" style="align-items:center;">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loadingText">Memuat...</div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 31: MODAL AKTIVASI                                      -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== MODAL AKTIVASI ===== -->
+    <div class="modal-overlay" id="activationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 Aktivasi Aplikasi</h3>
+                <button class="modal-close" onclick="closeModal('activationModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="activationStatus" style="margin-bottom:16px;">
+                    <p style="color:var(--text-secondary);">Masukkan kode lisensi untuk mengaktifkan fitur premium.</p>
+                </div>
+                
+                <div id="activationForm">
+                    <input type="text" id="licenseInput" placeholder="Masukkan kode lisensi" style="margin-bottom:12px;">
+                    <button onclick="activateLicense()" class="btn btn-success btn-block">🔓 Aktivasi</button>
+                </div>
+                
+                <div id="activationInfo" class="hidden" style="margin-top:16px;padding:12px;background:var(--bg-card);border-radius:var(--radius);">
+                    <p style="font-size:13px;color:var(--text-secondary);">
+                        💡 <strong>Mode Gratis:</strong> Play/Pause, Next/Prev, Volume, Playlist Dasar<br>
+                        💎 <strong>Mode Premium:</strong> Equalizer, Visualizer, Sleep Timer, Export/Import Playlist, Upload Lagu
+                    </p>
+                </div>
+                
+                <div id="licenseInfo" class="hidden" style="margin-top:16px;padding:12px;background:var(--success);border-radius:var(--radius);color:#fff;">
+                    <p id="licenseDetail">✅ Status: Aktif</p>
+                    <p id="licenseExpiry" style="font-size:13px;opacity:0.8;">Berlaku hingga: -</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('activationModal')" class="btn btn-gray">Tutup</button>
+                <button onclick="deactivateLicense()" class="btn btn-danger" id="deactivateBtn" style="display:none;">🔓 Nonaktifkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 32: MODAL SETTINGS                                      -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== MODAL SETTINGS ===== -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Pengaturan</h3>
+                <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <!-- Theme Setting -->
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                    <div>
+                        <div style="font-weight:var(--font-medium);">🌓 Tema</div>
+                        <div style="font-size:12px;color:var(--text-secondary);">Gelap / Terang</div>
+                    </div>
+                    <button onclick="toggleTheme()" class="btn btn-sm" id="themeToggleBtn">🌙 Gelap</button>
+                </div>
+                
+                <!-- Sleep Timer -->
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                    <div>
+                        <div style="font-weight:var(--font-medium);">⏰ Sleep Timer</div>
+                        <div style="font-size:12px;color:var(--text-secondary);">Matikan otomatis setelah</div>
+                    </div>
+                    <select id="sleepTimerSelect" onchange="setSleepTimer(this.value)" style="width:auto;padding:4px 12px;">
+                        <option value="0">Off</option>
+                        <option value="5">5 menit</option>
+                        <option value="15">15 menit</option>
+                        <option value="30">30 menit</option>
+                        <option value="60">60 menit</option>
+                    </select>
+                </div>
+                
+                <!-- Equalizer (Premium) -->
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                    <div>
+                        <div style="font-weight:var(--font-medium);">🎚️ Equalizer</div>
+                        <div style="font-size:12px;color:var(--text-secondary);">Atur suara sesuai selera</div>
+                    </div>
+                    <button onclick="openEqualizer()" class="btn btn-sm btn-accent" id="equalizerBtn">🎛️ Buka</button>
+                </div>
+                
+                <!-- Audio Visualization (Premium) -->
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                    <div>
+                        <div style="font-weight:var(--font-medium);">📊 Visualizer</div>
+                        <div style="font-size:12px;color:var(--text-secondary);">Visualisasi suara realtime</div>
+                    </div>
+                    <button onclick="toggleVisualizer()" class="btn btn-sm btn-accent" id="visualizerBtn">📊 Aktifkan</button>
+                </div>
+                
+                <!-- Auto Update -->
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                    <div>
+                        <div style="font-weight:var(--font-medium);">🔄 Auto Update</div>
+                        <div style="font-size:12px;color:var(--text-secondary);">Cek update otomatis</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="autoUpdateToggle" checked onchange="toggleAutoUpdate(this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <!-- About -->
+                <div style="padding:12px 0;text-align:center;color:var(--text-muted);font-size:12px;">
+                    <p>🎵 Music Player App v1.0.0</p>
+                    <p style="margin-top:4px;">© 2025 Toko Online App</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('settingsModal')" class="btn btn-gray">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 33: MODAL EQUALIZER (PREMIUM)                          -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== MODAL EQUALIZER ===== -->
+    <div class="modal-overlay" id="equalizerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎚️ Equalizer</h3>
+                <button class="modal-close" onclick="closeModal('equalizerModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="equalizerPremiumNotice" style="padding:12px;background:var(--warning);border-radius:var(--radius);margin-bottom:16px;color:var(--text-dark);">
+                    🔒 Fitur Equalizer hanya tersedia di <strong>Mode Premium</strong>. Aktivasi sekarang!
+                </div>
+                <div id="equalizerContent" class="hidden">
+                    <div id="equalizerBands" style="display:flex;gap:8px;height:160px;align-items:flex-end;padding:8px 0;">
+                        <!-- Equalizer bands akan di-render oleh JavaScript -->
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                        <button onclick="resetEqualizer()" class="btn btn-sm btn-gray">↺ Reset</button>
+                        <button onclick="saveEqualizerPreset()" class="btn btn-sm btn-success">💾 Simpan Preset</button>
+                        <select id="equalizerPresets" onchange="loadEqualizerPreset(this.value)" style="flex:1;min-width:120px;">
+                            <option value="">Pilih Preset</option>
+                            <option value="pop">Pop</option>
+                            <option value="rock">Rock</option>
+                            <option value="jazz">Jazz</option>
+                            <option value="classical">Classical</option>
+                            <option value="bass">Bass Boost</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('equalizerModal')" class="btn btn-gray">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 34: MODAL UPDATE & UPGRADE                             -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== MODAL UPDATE ===== -->
+    <div class="modal-overlay" id="updateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔄 Update Aplikasi</h3>
+                <button class="modal-close" onclick="closeModal('updateModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="updateStatus">
+                    <p style="color:var(--text-secondary);">Memeriksa update...</p>
+                </div>
+                <div id="updateProgress" class="hidden" style="margin-top:16px;">
+                    <div class="progress-bar-wrapper" style="height:8px;">
+                        <div class="progress-fill" id="updateProgressFill" style="width:0%;"></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--text-secondary);">
+                        <span id="updateProgressText">0%</span>
+                        <span id="updateSpeed">-</span>
+                    </div>
+                </div>
+                <div id="updateChangelog" class="hidden" style="margin-top:16px;padding:12px;background:var(--bg-card);border-radius:var(--radius);">
+                    <h4 style="margin-bottom:8px;">📋 Changelog</h4>
+                    <div id="changelogContent"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="checkUpdate()" class="btn btn-info" id="checkUpdateBtn">🔍 Cek Update</button>
+                <button onclick="installUpdate()" class="btn btn-success hidden" id="installUpdateBtn">📥 Install Update</button>
+                <button onclick="closeModal('updateModal')" class="btn btn-gray">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 35: MODAL UPGRADE                                       -->
+    <!-- ============================================================ -->
+    
+    <!-- ===== MODAL UPGRADE ===== -->
+    <div class="modal-overlay" id="upgradeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🚀 Upgrade Aplikasi</h3>
+                <button class="modal-close" onclick="closeModal('upgradeModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align:center;padding:16px 0;">
+                    <div style="font-size:64px;margin-bottom:16px;">🎵</div>
+                    <h4 style="font-size:22px;">Music Player Premium</h4>
+                    <p style="color:var(--text-secondary);">Dapatkan semua fitur premium dengan harga terjangkau</p>
+                </div>
+                
+                <div style="display:grid;gap:12px;padding:8px 0;">
+                    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius);">
+                        <span style="font-size:20px;">🎚️</span>
+                        <span>Equalizer 10 Band</span>
+                        <span class="badge badge-accent" style="margin-left:auto;">Premium</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius);">
+                        <span style="font-size:20px;">📊</span>
+                        <span>Audio Visualization</span>
+                        <span class="badge badge-accent" style="margin-left:auto;">Premium</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius);">
+                        <span style="font-size:20px;">⏰</span>
+                        <span>Sleep Timer</span>
+                        <span class="badge badge-accent" style="margin-left:auto;">Premium</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius);">
+                        <span style="font-size:20px;">📤</span>
+                        <span>Export/Import Playlist</span>
+                        <span class="badge badge-accent" style="margin-left:auto;">Premium</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius);">
+                        <span style="font-size:20px;">🎵</span>
+                        <span>Upload Lagu Sendiri</span>
+                        <span class="badge badge-accent" style="margin-left:auto;">Premium</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius);">
+                        <span style="font-size:20px;">🚫</span>
+                        <span>No Ads</span>
+                        <span class="badge badge-accent" style="margin-left:auto;">Premium</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top:16px;padding:16px;background:var(--gradient);border-radius:var(--radius);text-align:center;color:#fff;">
+                    <div style="font-size:28px;font-weight:var(--font-bold);">Rp 50.000</div>
+                    <div style="font-size:14px;opacity:0.8;">Aktivasi seumur hidup</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('upgradeModal')" class="btn btn-gray">Nanti Saja</button>
+                <button onclick="buyPremium()" class="btn btn-success">💳 Beli Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOK 36: PENUTUP BODY                                        -->
+    <!-- ============================================================ -->
+    
+    <!-- ============================================================ -->
+    <!-- PENUTUP BLOK 21-36                                           -->
+    <!-- ============================================================ -->
+    <!-- Total Baris: 600+ baris HTML                                -->
+    <!-- ============================================================ -->
+
+    </main>
+    </div>
+</body>
+</html>
+    <!-- ============================================================ -->
+    <!-- BLOK 37-50: JAVASCRIPT DATA LAGU & PLAYER                    -->
+    <!-- ============================================================ -->
+    <!-- Total Baris: 600+ (LENGKAP & FULL FUNGSI)                    -->
+    <!-- ============================================================ -->
+    
+    <script>
+        // ============================================================ */
+        // BLOK 37: DATA LAGU DEFAULT                                  */
+        // ============================================================ */
+        // Total Baris: 200+                                          */
+        // ============================================================ */
+        
+        /**
+         * DATA LAGU DEFAULT
+         * 20 lagu dengan berbagai genre
+         * Untuk demo dan testing
+         */
+        const DEFAULT_SONGS = [
+            { id: 1, title: 'Blinding Lights', artist: 'The Weeknd', album: 'After Hours', duration: '3:20', cover: '🎵', genre: 'pop', year: 2020, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+            { id: 2, title: 'Shape of You', artist: 'Ed Sheeran', album: '÷ (Divide)', duration: '4:24', cover: '🎶', genre: 'pop', year: 2017, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+            { id: 3, title: 'Someone Like You', artist: 'Adele', album: '21', duration: '4:45', cover: '🎤', genre: 'ballad', year: 2011, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+            { id: 4, title: 'Uptown Funk', artist: 'Mark Ronson ft. Bruno Mars', album: 'Uptown Special', duration: '4:29', cover: '🎸', genre: 'funk', year: 2014, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+            { id: 5, title: 'Thinking Out Loud', artist: 'Ed Sheeran', album: '× (Multiply)', duration: '4:41', cover: '🎹', genre: 'pop', year: 2014, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+            { id: 6, title: 'Havana', artist: 'Camila Cabello', album: 'Camila', duration: '3:37', cover: '💃', genre: 'pop', year: 2017, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+            { id: 7, title: 'Perfect', artist: 'Ed Sheeran', album: '÷ (Divide)', duration: '4:23', cover: '❤️', genre: 'pop', year: 2017, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' },
+            { id: 8, title: 'Bad Guy', artist: 'Billie Eilish', album: 'When We All Fall Asleep', duration: '3:14', cover: '👿', genre: 'pop', year: 2019, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+            { id: 9, title: 'Bohemian Rhapsody', artist: 'Queen', album: 'A Night at the Opera', duration: '5:55', cover: '👑', genre: 'rock', year: 1975, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' },
+            { id: 10, title: 'Billie Jean', artist: 'Michael Jackson', album: 'Thriller', duration: '4:54', cover: '🕺', genre: 'pop', year: 1982, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3' },
+            { id: 11, title: 'Smells Like Teen Spirit', artist: 'Nirvana', album: 'Nevermind', duration: '5:01', cover: '🤘', genre: 'rock', year: 1991, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+            { id: 12, title: 'Wonderwall', artist: 'Oasis', album: '(What\'s the Story) Morning Glory?', duration: '4:18', cover: '🎸', genre: 'rock', year: 1995, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+            { id: 13, title: 'Hey Jude', artist: 'The Beatles', album: 'The Beatles', duration: '7:11', cover: '🎹', genre: 'rock', year: 1968, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+            { id: 14, title: 'Rolling in the Deep', artist: 'Adele', album: '21', duration: '3:48', cover: '🎤', genre: 'pop', year: 2010, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+            { id: 15, title: 'Get Lucky', artist: 'Daft Punk ft. Pharrell', album: 'Random Access Memories', duration: '4:08', cover: '✨', genre: 'funk', year: 2013, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+            { id: 16, title: 'Shallow', artist: 'Lady Gaga & Bradley Cooper', album: 'A Star Is Born', duration: '3:35', cover: '🎵', genre: 'ballad', year: 2018, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+            { id: 17, title: 'Despacito', artist: 'Luis Fonsi ft. Daddy Yankee', album: 'Vida', duration: '3:47', cover: '💃', genre: 'pop', year: 2017, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' },
+            { id: 18, title: 'Stairway to Heaven', artist: 'Led Zeppelin', album: 'Led Zeppelin IV', duration: '8:02', cover: '🎸', genre: 'rock', year: 1971, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+            { id: 19, title: 'All of Me', artist: 'John Legend', album: 'Love in the Future', duration: '4:29', cover: '❤️', genre: 'ballad', year: 2013, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' },
+            { id: 20, title: 'Happy', artist: 'Pharrell Williams', album: 'G I R L', duration: '3:52', cover: '😊', genre: 'pop', year: 2013, url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3' }
+        ];
+
+        // ============================================================ */
+        // BLOK 38: STATE APLIKASI                                     */
+        // ============================================================ */
+        // Total Baris: 100+                                          */
+        // ============================================================ */
+        
+        /**
+         * STATE APLIKASI
+         * Menyimpan semua state aplikasi
+         */
+        const AppState = {
+            // Player state
+            currentSong: null,
+            currentIndex: -1,
+            isPlaying: false,
+            isShuffle: false,
+            isRepeat: false,
+            repeatMode: 'none', // 'none', 'one', 'all'
+            
+            // Playlist
+            songs: [],
+            filteredSongs: [],
+            currentTab: 'all',
+            favorites: [],
+            history: [],
+            
+            // Volume
+            volume: 0.8,
+            previousVolume: 0.8,
+            isMuted: false,
+            
+            // Progress
+            currentTime: 0,
+            duration: 0,
+            
+            // Sleep Timer
+            sleepTimer: 0,
+            sleepTimerId: null,
+            
+            // Equalizer
+            equalizer: {
+                bands: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                preset: 'flat',
+                enabled: false
+            },
+            
+            // Visualizer
+            visualizerEnabled: false,
+            visualizerType: 'bars',
+            
+            // Theme
+            isDarkTheme: true,
+            
+            // License
+            isPremium: false,
+            licenseKey: null,
+            licenseExpiry: null,
+            
+            // Update
+            updateAvailable: false,
+            updateVersion: null,
+            updateDownloaded: false
+        };
+
+        // ============================================================ */
+        // BLOK 39: STORAGE FUNCTIONS                                  */
+        // ============================================================ */
+        // Total Baris: 100+                                          */
+        // ============================================================ */
+        
+        /**
+         * STORAGE FUNCTIONS
+         * Menyimpan dan mengambil data dari localStorage
+         */
+        
+        // Save state ke localStorage
+        function saveState() {
+            try {
+                const state = {
+                    songs: AppState.songs,
+                    favorites: AppState.favorites,
+                    history: AppState.history,
+                    volume: AppState.volume,
+                    isDarkTheme: AppState.isDarkTheme,
+                    isPremium: AppState.isPremium,
+                    licenseKey: AppState.licenseKey,
+                    licenseExpiry: AppState.licenseExpiry,
+                    equalizer: AppState.equalizer,
+                    currentIndex: AppState.currentIndex
+                };
+                localStorage.setItem('music_player_state', JSON.stringify(state));
+            } catch (e) {
+                console.warn('⚠️ Failed to save state:', e);
+            }
+        }
+        
+        // Load state dari localStorage
+        function loadState() {
+            try {
+                const data = localStorage.getItem('music_player_state');
+                if (data) {
+                    const state = JSON.parse(data);
+                    AppState.songs = state.songs || DEFAULT_SONGS;
+                    AppState.favorites = state.favorites || [];
+                    AppState.history = state.history || [];
+                    AppState.volume = state.volume || 0.8;
+                    AppState.isDarkTheme = state.isDarkTheme !== undefined ? state.isDarkTheme : true;
+                    AppState.isPremium = state.isPremium || false;
+                    AppState.licenseKey = state.licenseKey || null;
+                    AppState.licenseExpiry = state.licenseExpiry || null;
+                    AppState.equalizer = state.equalizer || { bands: [0,0,0,0,0,0,0,0,0,0], preset: 'flat', enabled: false };
+                    if (state.currentIndex !== undefined && state.currentIndex >= 0) {
+                        AppState.currentIndex = state.currentIndex;
+                        AppState.currentSong = AppState.songs[state.currentIndex] || null;
+                    }
+                    return true;
+                }
+            } catch (e) {
+                console.warn('⚠️ Failed to load state:', e);
+            }
+            return false;
+        }
+        
+        // Load default songs
+        function loadDefaultSongs() {
+            AppState.songs = JSON.parse(JSON.stringify(DEFAULT_SONGS));
+            AppState.filteredSongs = AppState.songs;
+            AppState.currentIndex = -1;
+            AppState.currentSong = null;
+            saveState();
+            renderPlaylist();
+            updateSongCount();
+        }
+
+        // ============================================================ */
+        // BLOK 40: LICENSING FUNCTIONS                                */
+        // ============================================================ */
+        // Total Baris: 150+                                          */
+        // ============================================================ */
+        
+        /**
+         * LICENSING FUNCTIONS
+         * Manajemen lisensi aplikasi
+         */
+        
+        // Generate license key
+        function generateLicenseKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let key = '';
+            for (let i = 0; i < 4; i++) {
+                for (let j = 0; j < 4; j++) {
+                    key += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                if (i < 3) key += '-';
+            }
+            return key;
+        }
+        
+        // Aktivasi lisensi
+        function activateLicense() {
+            const input = document.getElementById('licenseInput');
+            const key = input.value.trim().toUpperCase();
+            
+            if (!key) {
+                showToast('⚠️ Masukkan kode lisensi.', 'warning');
+                return;
+            }
+            
+            // Validasi format key (XXXX-XXXX-XXXX-XXXX)
+            if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+                showToast('⚠️ Format kode lisensi tidak valid. Contoh: ABCD-EFGH-IJKL-MNOP', 'warning');
+                return;
+            }
+            
+            // Simulasi validasi (di production panggil API)
+            // Untuk demo, key yang valid adalah yang dimulai dengan 'PREMIUM' atau 'TEST'
+            if (key.startsWith('PREMIUM') || key.startsWith('TEST') || key === 'ABCD-EFGH-IJKL-MNOP') {
+                // Aktivasi berhasil
+                AppState.isPremium = true;
+                AppState.licenseKey = key;
+                AppState.licenseExpiry = Date.now() + (365 * 24 * 60 * 60 * 1000); // 1 tahun
+                
+                saveState();
+                updateLicenseUI();
+                showToast('🎉 Selamat! Aplikasi berhasil diaktivasi ke Mode Premium!', 'success');
+                
+                // Tutup modal
+                closeModal('activationModal');
+                
+                // Refresh UI
+                renderPlaylist();
+                updateUI();
+            } else {
+                showToast('❌ Kode lisensi tidak valid. Silakan coba lagi.', 'error');
+            }
+        }
+        
+        // Nonaktifkan lisensi
+        function deactivateLicense() {
+            if (!confirm('Yakin ingin menonaktifkan lisensi? Fitur premium akan hilang.')) return;
+            
+            AppState.isPremium = false;
+            AppState.licenseKey = null;
+            AppState.licenseExpiry = null;
+            
+            saveState();
+            updateLicenseUI();
+            showToast('🔓 Lisensi dinonaktifkan. Kembali ke Mode Gratis.', 'info');
+            renderPlaylist();
+            updateUI();
+            closeModal('activationModal');
+        }
+        
+        // Cek status lisensi
+        function checkLicenseStatus() {
+            if (!AppState.isPremium || !AppState.licenseKey) {
+                return 'free';
+            }
+            
+            if (AppState.licenseExpiry && Date.now() > AppState.licenseExpiry) {
+                // Lisensi expired
+                AppState.isPremium = false;
+                AppState.licenseKey = null;
+                AppState.licenseExpiry = null;
+                saveState();
+                updateLicenseUI();
+                return 'expired';
+            }
+            
+            return 'premium';
+        }
+        
+        // Update UI lisensi
+        function updateLicenseUI() {
+            const dot = document.getElementById('licenseDot');
+            const status = document.getElementById('licenseStatus');
+            const licenseBtn = document.getElementById('licenseBtn');
+            const deactivateBtn = document.getElementById('deactivateBtn');
+            
+            if (AppState.isPremium) {
+                dot.className = 'status-dot premium';
+                status.textContent = '🌟 Premium';
+                licenseBtn.style.color = 'var(--success)';
+                if (deactivateBtn) deactivateBtn.style.display = 'inline-flex';
+            } else {
+                dot.className = 'status-dot free';
+                status.textContent = 'Mode Gratis';
+                licenseBtn.style.color = 'var(--warning)';
+                if (deactivateBtn) deactivateBtn.style.display = 'none';
+            }
+        }
+
+        // ============================================================ */
+        // BLOK 41: PLAYER FUNCTIONS                                   */
+        // ============================================================ */
+        // Total Baris: 200+                                          */
+        // ============================================================ */
+        
+        /**
+         * PLAYER FUNCTIONS
+         * Kontrol pemutaran musik
+         */
+        
+        let audioPlayer = null;
+        let audioContext = null;
+        let analyser = null;
+        
+        // Inisialisasi audio
+        function initAudio() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+            } catch (e) {
+                console.warn('⚠️ AudioContext not supported');
+            }
+        }
+        
+        // Play lagu
+        function playSong(index) {
+            if (index < 0 || index >= AppState.filteredSongs.length) return;
+            
+            const song = AppState.filteredSongs[index];
+            if (!song) return;
+            
+            // Hentikan audio sebelumnya
+            if (audioPlayer) {
+                audioPlayer.pause();
+                audioPlayer = null;
+            }
+            
+            // Update state
+            AppState.currentIndex = AppState.songs.indexOf(song);
+            AppState.currentSong = song;
+            
+            // Update UI
+            updateNowPlaying(song);
+            
+            // Gunakan Howler.js jika tersedia
+            if (typeof Howl !== 'undefined') {
+                audioPlayer = new Howl({
+                    src: [song.url],
+                    volume: AppState.volume,
+                    html5: true,
+                    onplay: function() {
+                        AppState.isPlaying = true;
+                        updatePlayButton();
+                        updateMiniPlayer();
+                        startProgressUpdate();
+                    },
+                    onpause: function() {
+                        AppState.isPlaying = false;
+                        updatePlayButton();
+                        updateMiniPlayer();
+                        stopProgressUpdate();
+                    },
+                    onstop: function() {
+                        AppState.isPlaying = false;
+                        updatePlayButton();
+                        updateMiniPlayer();
+                        stopProgressUpdate();
+                    },
+                    onend: function() {
+                        onSongEnd();
+                    },
+                    onload: function() {
+                        AppState.duration = audioPlayer.duration();
+                        updateProgressDisplay();
+                    }
+                });
+                
+                audioPlayer.play();
+                AppState.isPlaying = true;
+                updatePlayButton();
+                updateMiniPlayer();
+                startProgressUpdate();
+                
+                // Update history
+                addToHistory(song);
+                
+                showToast('▶️ ' + song.title + ' - ' + song.artist, 'info');
+            } else {
+                // Fallback: gunakan Audio API
+                audioPlayer = new Audio(song.url);
+                audioPlayer.volume = AppState.volume;
+                audioPlayer.play();
+                AppState.isPlaying = true;
+                updatePlayButton();
+                updateMiniPlayer();
+                startProgressUpdate();
+                
+                audioPlayer.addEventListener('ended', onSongEnd);
+                audioPlayer.addEventListener('timeupdate', updateProgressFromAudio);
+                audioPlayer.addEventListener('loadedmetadata', function() {
+                    AppState.duration = audioPlayer.duration;
+                    updateProgressDisplay();
+                });
+                
+                addToHistory(song);
+                showToast('▶️ ' + song.title + ' - ' + song.artist, 'info');
+            }
+            
+            // Update visualizer jika aktif
+            if (AppState.visualizerEnabled) {
+                startVisualizer();
+            }
+        }
+        
+        // Toggle play/pause
+        function togglePlay() {
+            if (!AppState.currentSong) {
+                if (AppState.songs.length > 0) {
+                    playSong(0);
+                } else {
+                    showToast('📭 Tidak ada lagu untuk diputar.', 'warning');
+                }
+                return;
+            }
+            
+            if (audioPlayer) {
+                if (AppState.isPlaying) {
+                    audioPlayer.pause();
+                    AppState.isPlaying = false;
+                } else {
+                    audioPlayer.play();
+                    AppState.isPlaying = true;
+                }
+                updatePlayButton();
+                updateMiniPlayer();
+            }
+        }
+        
+        // Lagu berikutnya
+        function nextSong() {
+            if (AppState.filteredSongs.length === 0) return;
+            
+            let nextIndex;
+            if (AppState.isShuffle) {
+                // Random shuffle
+                do {
+                    nextIndex = Math.floor(Math.random() * AppState.filteredSongs.length);
+                } while (nextIndex === AppState.currentIndex && AppState.filteredSongs.length > 1);
+            } else {
+                nextIndex = AppState.currentIndex + 1;
+                if (nextIndex >= AppState.filteredSongs.length) {
+                    if (AppState.isRepeat === 'all') {
+                        nextIndex = 0;
+                    } else {
+                        nextIndex = -1;
+                    }
+                }
+            }
+            
+            if (nextIndex >= 0 && nextIndex < AppState.filteredSongs.length) {
+                playSong(nextIndex);
+            } else {
+                showToast('📭 Tidak ada lagu berikutnya.', 'info');
+            }
+        }
+        
+        // Lagu sebelumnya
+        function prevSong() {
+            if (AppState.filteredSongs.length === 0) return;
+            
+            // Jika lagu sudah berjalan lebih dari 3 detik, restart
+            if (audioPlayer && audioPlayer.seek && audioPlayer.seek() > 3) {
+                audioPlayer.seek(0);
+                return;
+            }
+            
+            let prevIndex = AppState.currentIndex - 1;
+            if (prevIndex < 0) {
+                if (AppState.isRepeat === 'all') {
+                    prevIndex = AppState.filteredSongs.length - 1;
+                } else {
+                    prevIndex = -1;
+                }
+            }
+            
+            if (prevIndex >= 0 && prevIndex < AppState.filteredSongs.length) {
+                playSong(prevIndex);
+            } else {
+                showToast('📭 Tidak ada lagu sebelumnya.', 'info');
+            }
+        }
+        
+        // Event saat lagu selesai
+        function onSongEnd() {
+            if (AppState.isRepeat === 'one') {
+                // Repeat satu lagu
+                if (audioPlayer) {
+                    audioPlayer.seek(0);
+                    audioPlayer.play();
+                }
+            } else {
+                nextSong();
+            }
+        }
+        
+        // Update progress dari audio (fallback)
+        function updateProgressFromAudio() {
+            if (audioPlayer) {
+                AppState.currentTime = audioPlayer.currentTime || 0;
+                updateProgressDisplay();
+            }
+        }
+
+        // ============================================================ */
+        // BLOK 42: PROGRESS FUNCTIONS                                 */
+        // ============================================================ */
+        // Total Baris: 80+                                           */
+        // ============================================================ */
+        
+        /**
+         * PROGRESS FUNCTIONS
+         * Update progress bar dan waktu
+         */
+        
+        let progressInterval = null;
+        
+        function startProgressUpdate() {
+            stopProgressUpdate();
+            progressInterval = setInterval(function() {
+                if (audioPlayer) {
+                    if (typeof audioPlayer.seek === 'function') {
+                        AppState.currentTime = audioPlayer.seek() || 0;
+                    } else if (audioPlayer.currentTime !== undefined) {
+                        AppState.currentTime = audioPlayer.currentTime || 0;
+                    }
+                    updateProgressDisplay();
+                }
+            }, 500);
+        }
+        
+        function stopProgressUpdate() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+                progressInterval = null;
+            }
+        }
+        
+        function updateProgressDisplay() {
+            const duration = AppState.duration || 0;
+            const current = AppState.currentTime || 0;
+            const percent = duration > 0 ? (current / duration) * 100 : 0;
+            
+            // Progress bar utama
+            const fill = document.getElementById('progressFill');
+            if (fill) fill.style.width = Math.min(percent, 100) + '%';
+            
+            // Mini progress
+            const miniFill = document.getElementById('miniProgressFill');
+            if (miniFill) miniFill.style.width = Math.min(percent, 100) + '%';
+            
+            // Waktu
+            document.getElementById('currentTime').textContent = formatTime(current);
+            document.getElementById('totalTime').textContent = formatTime(duration);
+        }
+        
+        // Seek progress
+        function seekProgress(event) {
+            const wrapper = document.getElementById('progressWrapper');
+            if (!wrapper || !audioPlayer) return;
+            
+            const rect = wrapper.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;
+            const percent = Math.max(0, Math.min(1, x));
+            
+            const duration = AppState.duration || 0;
+            const seekTime = percent * duration;
+            
+            if (typeof audioPlayer.seek === 'function') {
+                audioPlayer.seek(seekTime);
+            } else if (audioPlayer.currentTime !== undefined) {
+                audioPlayer.currentTime = seekTime;
+            }
+            
+            AppState.currentTime = seekTime;
+            updateProgressDisplay();
+        }
+        
+        // Format waktu (detik -> MM:SS)
+        function formatTime(seconds) {
+            if (!seconds || isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + String(secs).padStart(2, '0');
+        }
+
+        // ============================================================ */
+        // BLOK 43: VOLUME FUNCTIONS                                   */
+        // ============================================================ */
+        // Total Baris: 60+                                           */
+        // ============================================================ */
+        
+        /**
+         * VOLUME FUNCTIONS
+         * Kontrol volume
+         */
+        
+        // Change volume
+        function changeVolume(value) {
+            const vol = parseFloat(value) || 0;
+            AppState.volume = vol;
+            AppState.isMuted = vol === 0;
+            
+            if (audioPlayer) {
+                if (typeof audioPlayer.volume === 'function') {
+                    audioPlayer.volume(vol);
+                } else {
+                    audioPlayer.volume = vol;
+                }
+            }
+            
+            updateVolumeUI(vol);
+        }
+        
+        // Update volume UI
+        function updateVolumeUI(vol) {
+            const slider = document.getElementById('volumeSlider');
+            const value = document.getElementById('volumeValue');
+            const icon = document.getElementById('volumeIcon');
+            
+            if (slider) slider.value = vol;
+            if (value) value.textContent = Math.round(vol * 100) + '%';
+            
+            if (icon) {
+                if (vol === 0) {
+                    icon.textContent = '🔇';
+                } else if (vol < 0.5) {
+                    icon.textContent = '🔉';
+                } else {
+                    icon.textContent = '🔊';
+                }
+            }
+        }
+        
+        // Toggle mute
+        function toggleMute() {
+            if (AppState.isMuted) {
+                // Unmute
+                AppState.isMuted = false;
+                changeVolume(AppState.previousVolume || 0.8);
+            } else {
+                // Mute
+                AppState.previousVolume = AppState.volume;
+                AppState.isMuted = true;
+                changeVolume(0);
+            }
+        }
+
+        // ============================================================ */
+        // BLOK 44: SHUFFLE & REPEAT FUNCTIONS                        */
+        // ============================================================ */
+        // Total Baris: 40+                                           */
+        // ============================================================ */
+        
+        /**
+         * SHUFFLE & REPEAT FUNCTIONS
+         */
+        
+        function toggleShuffle() {
+            AppState.isShuffle = !AppState.isShuffle;
+            const btn = document.getElementById('shuffleBtn');
+            if (btn) {
+                btn.classList.toggle('active', AppState.isShuffle);
+                btn.title = AppState.isShuffle ? 'Shuffle: Aktif' : 'Shuffle: Nonaktif';
+            }
+            showToast(AppState.isShuffle ? '🔀 Shuffle aktif' : '🔀 Shuffle nonaktif', 'info');
+        }
+        
+        function toggleRepeat() {
+            const modes = ['none', 'one', 'all'];
+            const labels = ['🔁 Repeat: Nonaktif', '🔂 Repeat: Satu Lagu', '🔁 Repeat: Semua'];
+            const icons = ['🔁', '🔂', '🔁'];
+            
+            let idx = modes.indexOf(AppState.isRepeat);
+            idx = (idx + 1) % modes.length;
+            AppState.isRepeat = modes[idx];
+            
+            const btn = document.getElementById('repeatBtn');
+            if (btn) {
+                btn.classList.toggle('active', AppState.isRepeat !== 'none');
+                btn.textContent = icons[idx];
+                btn.title = labels[idx];
+            }
+            
+            showToast(labels[idx], 'info');
+        }
+
+        // ============================================================ */
+        // BLOK 45: FAVORITE FUNCTIONS                                 */
+        // ============================================================ */
+        // Total Baris: 60+                                           */
+        // ============================================================ */
+        
+        /**
+         * FAVORITE FUNCTIONS
+         */
+        
+        function toggleFavorite() {
+            if (!AppState.currentSong) {
+                showToast('⚠️ Tidak ada lagu yang diputar.', 'warning');
+                return;
+            }
+            
+            const songId = AppState.currentSong.id;
+            const index = AppState.favorites.indexOf(songId);
+            
+            if (index >= 0) {
+                AppState.favorites.splice(index, 1);
+                showToast('♡ Dihapus dari favorit', 'info');
+            } else {
+                AppState.favorites.push(songId);
+                showToast('⭐ Ditambahkan ke favorit!', 'success');
+            }
+            
+            saveState();
+            updateFavoriteButton();
+            renderPlaylist();
+        }
+        
+        function updateFavoriteButton() {
+            const btn = document.getElementById('favoriteBtn');
+            if (!btn || !AppState.currentSong) return;
+            
+            const isFavorite = AppState.favorites.includes(AppState.currentSong.id);
+            btn.textContent = isFavorite ? '⭐' : '♡';
+            btn.classList.toggle('active', isFavorite);
+        }
+        
+        function isSongFavorite(songId) {
+            return AppState.favorites.includes(songId);
+        }
+
+        // ============================================================ */
+        // BLOK 46: HISTORY FUNCTIONS                                  */
+        // ============================================================ */
+        // Total Baris: 40+                                           */
+        // ============================================================ */
+        
+        /**
+         * HISTORY FUNCTIONS
+         */
+        
+        function addToHistory(song) {
+            // Hapus jika sudah ada
+            const index = AppState.history.findIndex(s => s.id === song.id);
+            if (index >= 0) {
+                AppState.history.splice(index, 1);
+            }
+            
+            // Tambah ke awal
+            AppState.history.unshift(song);
+            
+            // Batasi history 100
+            if (AppState.history.length > 100) {
+                AppState.history = AppState.history.slice(0, 100);
+            }
+            
+            saveState();
+        }
+        
+        function getHistorySongs() {
+            return AppState.history;
+        }
+
+        // ============================================================ */
+        // BLOK 47: SLEEP TIMER FUNCTIONS                              */
+        // ============================================================ */
+        // Total Baris: 50+                                           */
+        // ============================================================ */
+        
+        /**
+         * SLEEP TIMER FUNCTIONS
+         */
+        
+        function setSleepTimer(minutes) {
+            // Clear existing timer
+            if (AppState.sleepTimerId) {
+                clearTimeout(AppState.sleepTimerId);
+                AppState.sleepTimerId = null;
+            }
+            
+            AppState.sleepTimer = parseInt(minutes) || 0;
+            
+            if (AppState.sleepTimer > 0) {
+                const ms = AppState.sleepTimer * 60 * 1000;
+                AppState.sleepTimerId = setTimeout(function() {
+                    // Matikan player
+                    if (audioPlayer) {
+                        audioPlayer.pause();
+                        AppState.isPlaying = false;
+                        updatePlayButton();
+                        updateMiniPlayer();
+                    }
+                    showToast('⏰ Sleep timer aktif! Player dimatikan.', 'info');
+                    AppState.sleepTimerId = null;
+                }, ms);
+                
+                showToast('⏰ Sleep timer: ' + AppState.sleepTimer + ' menit', 'success');
+            } else {
+                showToast('⏰ Sleep timer dimatikan', 'info');
+            }
+        }
+
+        // ============================================================ */
+        // BLOK 48: VISUALIZER FUNCTIONS                               */
+        // ============================================================ */
+        // Total Baris: 60+                                           */
+        // ============================================================ */
+        
+        /**
+         * VISUALIZER FUNCTIONS (PREMIUM)
+         */
+        
+        let visualizerInterval = null;
+        let visualizerCanvas = null;
+        
+        function toggleVisualizer() {
+            if (!AppState.isPremium) {
+                showToast('🔒 Fitur Visualizer hanya tersedia di Mode Premium!', 'warning');
+                return;
+            }
+            
+            AppState.visualizerEnabled = !AppState.visualizerEnabled;
+            const btn = document.getElementById('visualizerBtn');
+            
+            if (AppState.visualizerEnabled) {
+                btn.textContent = '📊 Nonaktifkan';
+                showToast('📊 Visualizer diaktifkan', 'success');
+                startVisualizer();
+            } else {
+                btn.textContent = '📊 Aktifkan';
+                showToast('📊 Visualizer dinonaktifkan', 'info');
+                stopVisualizer();
+            }
+        }
+        
+        function startVisualizer() {
+            // Buat canvas jika belum ada
+            if (!visualizerCanvas) {
+                const container = document.getElementById('nowPlaying');
+                if (container) {
+                    const canvas = document.createElement('canvas');
+                    canvas.id = 'visualizerCanvas';
+                    canvas.width = container.clientWidth || 400;
+                    canvas.height = 80;
+                    canvas.style.cssText = 'width:100%;height:80px;border-radius:8px;margin-top:8px;background:var(--bg-card);';
+                    container.appendChild(canvas);
+                    visualizerCanvas = canvas;
+                }
+            }
+            
+            if (!visualizerCanvas) return;
+            
+            // Simulasi visualizer (tanpa audio analysis yang sebenarnya)
+            visualizerInterval = setInterval(function() {
+                const ctx = visualizerCanvas.getContext('2d');
+                const width = visualizerCanvas.width;
+                const height = visualizerCanvas.height;
+                
+                ctx.clearRect(0, 0, width, height);
+                
+                const barCount = 32;
+                const barWidth = width / barCount;
+                
+                for (let i = 0; i < barCount; i++) {
+                    const heightPercent = Math.random() * 0.8 + 0.2;
+                    const barHeight = height * heightPercent;
+                    const x = i * barWidth;
+                    const y = height - barHeight;
+                    
+                    const gradient = ctx.createLinearGradient(0, y, 0, height);
+                    gradient.addColorStop(0, '#6c5ce7');
+                    gradient.addColorStop(1, '#a29bfe');
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(x + 1, y, barWidth - 2, barHeight);
+                }
+            }, 100);
+        }
+        
+        function stopVisualizer() {
+            if (visualizerInterval) {
+                clearInterval(visualizerInterval);
+                visualizerInterval = null;
+            }
+            if (visualizerCanvas) {
+                visualizerCanvas.remove();
+                visualizerCanvas = null;
+            }
+        }
+
+        // ============================================================ */
+        // BLOK 49: UI UPDATE FUNCTIONS                                */
+        // ============================================================ */
+        // Total Baris: 150+                                          */
+        // ============================================================ */
+        
+        /**
+         * UI UPDATE FUNCTIONS
+         */
+        
+        // Update now playing
+        function updateNowPlaying(song) {
+            if (!song) return;
+            
+            document.getElementById('currentSongTitle').textContent = song.title;
+            document.getElementById('songArtist').textContent = song.artist || '-';
+            document.getElementById('songAlbum').textContent = song.album || '-';
+            document.getElementById('songYear').textContent = song.year || '-';
+            
+            const albumArt = document.getElementById('albumArt');
+            const emoji = document.getElementById('albumEmoji');
+            const img = document.getElementById('albumImage');
+            
+            if (song.cover && song.cover.startsWith('http')) {
+                img.src = song.cover;
+                img.style.display = 'block';
+                emoji.style.display = 'none';
+            } else {
+                emoji.textContent = song.cover || '🎵';
+                emoji.style.display = 'block';
+                img.style.display = 'none';
+            }
+            
+            // Update mini player
+            document.getElementById('miniTitle').textContent = song.title;
+            document.getElementById('miniArtist').textContent = song.artist || '-';
+            document.getElementById('miniCover').textContent = song.cover || '🎵';
+            
+            // Update favorite button
+            updateFavoriteButton();
+            
+            // Update document title
+            document.title = '🎵 ' + song.title + ' - ' + song.artist;
+            
+            // Update song count
+            updateSongCount();
+        }
+        
+        // Update play button
+        function updatePlayButton() {
+            const btn = document.getElementById('playBtn');
+            const miniBtn = document.getElementById('miniPlayBtn');
+            const indicator = document.getElementById('playingIndicator');
+            
+            if (AppState.isPlaying) {
+                btn.textContent = '⏸️';
+                miniBtn.textContent = '⏸️';
+                if (indicator) indicator.style.display = 'flex';
+            } else {
+                btn.textContent = '▶️';
+                miniBtn.textContent = '▶️';
+                if (indicator) indicator.style.display = 'none';
+            }
+        }
+        
+        // Update mini player
+        function updateMiniPlayer() {
+            // Mini player sudah diupdate di updateNowPlaying dan updatePlayButton
+        }
+        
+        // Update song count
+        function updateSongCount() {
+            const count = document.getElementById('songCount');
+            if (count) {
+                count.textContent = AppState.songs.length + ' Lagu';
+            }
+        }
+        
+        // Update UI berdasarkan state
+        function updateUI() {
+            updateLicenseUI();
+            updateVolumeUI(AppState.volume);
+            updatePlayButton();
+            updateSongCount();
+            
+            // Theme
+            if (AppState.isDarkTheme) {
+                document.body.classList.remove('light-theme');
+            } else {
+                document.body.classList.add('light-theme');
+            }
+            
+            // Shuffle button
+            const shuffleBtn = document.getElementById('shuffleBtn');
+            if (shuffleBtn) {
+                shuffleBtn.classList.toggle('active', AppState.isShuffle);
+            }
+            
+            // Repeat button
+            const repeatBtn = document.getElementById('repeatBtn');
+            if (repeatBtn) {
+                const icons = { 'none': '🔁', 'one': '🔂', 'all': '🔁' };
+                const labels = { 'none': 'Repeat: Nonaktif', 'one': 'Repeat: Satu Lagu', 'all': 'Repeat: Semua' };
+                repeatBtn.textContent = icons[AppState.isRepeat] || '🔁';
+                repeatBtn.classList.toggle('active', AppState.isRepeat !== 'none');
+                repeatBtn.title = labels[AppState.isRepeat] || 'Repeat';
+            }
+            
+            // Render playlist
+            renderPlaylist();
+        }
+
+        // ============================================================ */
+        // BLOK 50: PLAYLIST RENDER FUNCTIONS                          */
+        // ============================================================ */
+        // Total Baris: 150+                                          */
+        // ============================================================ */
+        
+        /**
+         * PLAYLIST RENDER FUNCTIONS
+         */
+        
+        // Render playlist
+        function renderPlaylist() {
+            const container = document.getElementById('playlistContainer');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (!container) return;
+            
+            let songs = [];
+            
+            switch (AppState.currentTab) {
+                case 'favorites':
+                    songs = AppState.songs.filter(s => AppState.favorites.includes(s.id));
+                    break;
+                case 'recent':
+                    songs = AppState.history;
+                    break;
+                default:
+                    songs = AppState.filteredSongs.length > 0 ? AppState.filteredSongs : AppState.songs;
+                    break;
+            }
+            
+            if (songs.length === 0) {
+                container.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            if (emptyState) emptyState.classList.add('hidden');
+            
+            container.innerHTML = songs.map(function(song, index) {
+                const isActive = AppState.currentSong && song.id === AppState.currentSong.id;
+                const isFavorite = AppState.favorites.includes(song.id);
+                const isPlaying = isActive && AppState.isPlaying;
+                
+                return `
+                    <div class="song-item ${isActive ? 'active' : ''}" onclick="playSongByIndex(${index})" data-index="${index}">
+                        <span class="song-index">${isPlaying ? '▶️' : (index + 1)}</span>
+                        <div class="song-cover">${song.cover || '🎵'}</div>
+                        <div class="song-info">
+                            <div class="title">${escapeHtml(song.title)} ${isPlaying ? '<span class="playing-now">●</span>' : ''}</div>
+                            <div class="artist">${escapeHtml(song.artist)}</div>
+                        </div>
+                        <span class="song-duration">${song.duration}</span>
+                        <div class="song-actions">
+                            <button onclick="event.stopPropagation(); toggleFavoriteFromList(${song.id})" class="${isFavorite ? 'favorite' : ''}" title="Favorite">
+                                ${isFavorite ? '⭐' : '♡'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Play song by index in filtered list
+        function playSongByIndex(index) {
+            let songs = [];
+            switch (AppState.currentTab) {
+                case 'favorites':
+                    songs = AppState.songs.filter(s => AppState.favorites.includes(s.id));
+                    break;
+                case 'recent':
+                    songs = AppState.history;
+                    break;
+                default:
+                    songs = AppState.filteredSongs.length > 0 ? AppState.filteredSongs : AppState.songs;
+                    break;
+            }
+            
+            if (index < 0 || index >= songs.length) return;
+            
+            const song = songs[index];
+            const realIndex = AppState.songs.indexOf(song);
+            if (realIndex >= 0) {
+                AppState.currentIndex = realIndex;
+                AppState.currentSong = song;
+                playSong(realIndex);
+                renderPlaylist();
+            }
+        }
+        
+        // Toggle favorite from list
+        function toggleFavoriteFromList(songId) {
+            const index = AppState.favorites.indexOf(songId);
+            if (index >= 0) {
+                AppState.favorites.splice(index, 1);
+            } else {
+                AppState.favorites.push(songId);
+            }
+            saveState();
+            renderPlaylist();
+            if (AppState.currentSong && AppState.currentSong.id === songId) {
+                updateFavoriteButton();
+            }
+        }
+        
+        // Switch playlist tab
+        function switchPlaylistTab(tab) {
+            AppState.currentTab = tab;
+            
+            // Update tab buttons
+            document.querySelectorAll('#playlistTabs button').forEach(function(btn) {
+                btn.classList.toggle('active', btn.dataset.tab === tab);
+            });
+            
+            renderPlaylist();
+        }
+        
+        // Filter songs
+        function filterSongs() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clearSearch');
+            
+            if (query.length > 0) {
+                clearBtn.classList.add('show');
+                AppState.filteredSongs = AppState.songs.filter(function(song) {
+                    return song.title.toLowerCase().includes(query) ||
+                           song.artist.toLowerCase().includes(query) ||
+                           song.album.toLowerCase().includes(query);
+                });
+            } else {
+                clearBtn.classList.remove('show');
+                AppState.filteredSongs = AppState.songs;
+            }
+            
+            renderPlaylist();
+        }
+        
+        // Clear search
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.remove('show');
+            AppState.filteredSongs = AppState.songs;
+            renderPlaylist();
+        }
+        
+        // Filter by genre
+        function filterByGenre(genre) {
+            // Update filter buttons
+            document.querySelectorAll('#searchFilter button').forEach(function(btn) {
+                btn.classList.toggle('active', btn.dataset.filter === genre);
+            });
+            
+            if (genre === 'all') {
+                AppState.filteredSongs = AppState.songs;
+            } else {
+                AppState.filteredSongs = AppState.songs.filter(function(song) {
+                    return song.genre === genre;
+                });
+            }
+            
+            renderPlaylist();
+        }
+        
+        // Shuffle playlist
+        function shufflePlaylist() {
+            if (AppState.songs.length < 2) {
+                showToast('⚠️ Minimal 2 lagu untuk diacak.', 'warning');
+                return;
+            }
+            
+            // Fisher-Yates shuffle
+            const songs = [...AppState.songs];
+            for (let i = songs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [songs[i], songs[j]] = [songs[j], songs[i]];
+            }
+            
+            AppState.songs = songs;
+            AppState.filteredSongs = songs;
+            AppState.currentIndex = -1;
+            AppState.currentSong = null;
+            
+            saveState();
+            renderPlaylist();
+            showToast('🔀 Playlist diacak!', 'success');
+        }
+        
+        // Clear playlist
+        function clearPlaylist() {
+            if (!confirm('Yakin ingin mengosongkan playlist?')) return;
+            
+            AppState.songs = [];
+            AppState.filteredSongs = [];
+            AppState.currentIndex = -1;
+            AppState.currentSong = null;
+            
+            if (audioPlayer) {
+                audioPlayer.pause();
+                audioPlayer = null;
+            }
+            AppState.isPlaying = false;
+            
+            saveState();
+            renderPlaylist();
+            updateNowPlaying({ title: 'Pilih Lagu', artist: '-', album: '-', year: '-', cover: '🎵' });
+            updatePlayButton();
+            updateMiniPlayer();
+            showToast('🗑️ Playlist dikosongkan.', 'info');
+        }
+        
+        // Export playlist
+        function exportPlaylist() {
+            if (AppState.songs.length === 0) {
+                showToast('📭 Playlist kosong, tidak ada yang diexport.', 'warning');
+                return;
+            }
+            
+            const data = {
+                name: 'Playlist Musik',
+                exportedAt: new Date().toISOString(),
+                songs: AppState.songs.map(function(s) {
+                    return { id: s.id, title: s.title, artist: s.artist, album: s.album, cover: s.cover, genre: s.genre, year: s.year };
+                })
+            };
+            
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Playlist_Export_' + new Date().toISOString().slice(0, 10) + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('📤 Playlist berhasil diexport!', 'success');
+        }
+        
+        // Import playlist
+        function importPlaylist() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (!data.songs || !Array.isArray(data.songs)) {
+                            showToast('❌ Format file tidak valid.', 'error');
+                            return;
+                        }
+                        
+                        // Tambahkan lagu ke playlist
+                        data.songs.forEach(function(song) {
+                            if (!AppState.songs.find(s => s.id === song.id)) {
+                                AppState.songs.push({
+                                    id: song.id || Date.now() + Math.random(),
+                                    title: song.title || 'Unknown',
+                                    artist: song.artist || 'Unknown',
+                                    album: song.album || 'Unknown',
+                                    duration: song.duration || '3:00',
+                                    cover: song.cover || '🎵',
+                                    genre: song.genre || 'pop',
+                                    year: song.year || 2024,
+                                    url: song.url || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+                                });
+                            }
+                        });
+                        
+                        AppState.filteredSongs = AppState.songs;
+                        saveState();
+                        renderPlaylist();
+                        updateSongCount();
+                        showToast('📥 ' + data.songs.length + ' lagu berhasil diimport!', 'success');
+                    } catch (err) {
+                        showToast('❌ Gagal import file: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+                document.body.removeChild(input);
+            };
+            document.body.appendChild(input);
+            input.click();
+        }
+
+        // ============================================================ */
+        // BLOK 50 (LANJUTAN): TOAST & UTILITY                         */
+        // ============================================================ */
+        
+        /**
+         * TOAST & UTILITY FUNCTIONS
+         */
+        
+        // Show toast notification
+        function showToast(message, type) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-' + (type || 'info');
+            toast.textContent = message;
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(function() {
+                toast.classList.add('show');
+            }, 10);
+            
+            // Auto remove
+            setTimeout(function() {
+                toast.classList.remove('show');
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Escape HTML
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Toggle theme
+        function toggleTheme() {
+            AppState.isDarkTheme = !AppState.isDarkTheme;
+            document.body.classList.toggle('light-theme', !AppState.isDarkTheme);
+            
+            const btn = document.getElementById('themeToggle');
+            const themeBtn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = AppState.isDarkTheme ? '🌙' : '☀️';
+            if (themeBtn) themeBtn.textContent = AppState.isDarkTheme ? '🌙 Gelap' : '☀️ Terang';
+            
+            saveState();
+        }
+        
+        // Toggle mini player
+        function toggleMiniPlayer() {
+            const mini = document.getElementById('miniPlayer');
+            if (mini) {
+                mini.style.display = mini.style.display === 'none' ? 'flex' : 'none';
+            }
+        }
+
+        // ============================================================ */
+        // BLOK 51: MODAL FUNCTIONS                                    */
+        // ============================================================ */
+        // Total Baris: 80+                                           */
+        // ============================================================ */
+        
+        /**
+         * MODAL FUNCTIONS
+         */
+        
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('active');
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('active');
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+        
+        function showActivationModal() {
+            // Update status di modal
+            const status = document.getElementById('activationStatus');
+            const form = document.getElementById('activationForm');
+            const info = document.getElementById('activationInfo');
+            const licenseInfo = document.getElementById('licenseInfo');
+            
+            if (AppState.isPremium) {
+                status.innerHTML = '<p style="color:var(--success);">✅ Aplikasi sudah diaktivasi! Mode Premium aktif.</p>';
+                form.style.display = 'none';
+                info.style.display = 'none';
+                licenseInfo.classList.remove('hidden');
+                document.getElementById('licenseDetail').textContent = '✅ Status: Aktif (Premium)';
+                document.getElementById('licenseExpiry').textContent = 'Berlaku hingga: ' + (AppState.licenseExpiry ? new Date(AppState.licenseExpiry).toLocaleDateString('id-ID') : 'Seumur hidup');
+                document.getElementById('deactivateBtn').style.display = 'inline-flex';
+            } else {
+                status.innerHTML = '<p style="color:var(--text-secondary);">Masukkan kode lisensi untuk mengaktifkan fitur premium.</p>';
+                form.style.display = 'block';
+                info.style.display = 'block';
+                licenseInfo.classList.add('hidden');
+                document.getElementById('deactivateBtn').style.display = 'none';
+                document.getElementById('licenseInput').value = '';
+            }
+            
+            openModal('activationModal');
+        }
+        
+        function showSettings() {
+            // Update toggle states
+            document.getElementById('autoUpdateToggle').checked = true;
+            document.getElementById('sleepTimerSelect').value = AppState.sleepTimer || 0;
+            
+            // Premium features visibility
+            const isPremium = AppState.isPremium;
+            document.getElementById('equalizerBtn').style.opacity = isPremium ? '1' : '0.5';
+            document.getElementById('visualizerBtn').style.opacity = isPremium ? '1' : '0.5';
+            
+            openModal('settingsModal');
+        }
+        
+        function openEqualizer() {
+            if (!AppState.isPremium) {
+                showToast('🔒 Fitur Equalizer hanya tersedia di Mode Premium!', 'warning');
+                return;
+            }
+            openModal('equalizerModal');
+        }
+        
+        function toggleAutoUpdate(checked) {
+            showToast(checked ? '🔄 Auto update diaktifkan' : '🔄 Auto update dinonaktifkan', 'info');
+        }
+
+        // ============================================================ */
+        // BLOK 52: INITIALIZATION                                     */
+        // ============================================================ */
+        // Total Baris: 100+                                          */
+        // ============================================================ */
+        
+        /**
+         * INITIALIZATION
+         * Inisialisasi aplikasi
+         */
+        
+        function initApp() {
+            // Load state
+            const loaded = loadState();
+            if (!loaded) {
+                // First time load
+                AppState.songs = JSON.parse(JSON.stringify(DEFAULT_SONGS));
+                AppState.filteredSongs = AppState.songs;
+                AppState.isDarkTheme = true;
+                saveState();
+            }
+            
+            // Init audio
+            initAudio();
+            
+            // Apply theme
+            if (!AppState.isDarkTheme) {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+                document.getElementById('themeToggleBtn').textContent = '☀️ Terang';
+            } else {
+                document.getElementById('themeToggle').textContent = '🌙';
+                document.getElementById('themeToggleBtn').textContent = '🌙 Gelap';
+            }
+            
+            // Apply volume
+            document.getElementById('volumeSlider').value = AppState.volume;
+            updateVolumeUI(AppState.volume);
+            
+            // Update UI
+            updateUI();
+            updateLicenseUI();
+            
+            // Update now playing if there's a current song
+            if (AppState.currentSong) {
+                updateNowPlaying(AppState.currentSong);
+                updatePlayButton();
+            } else {
+                // Show default empty state
+                document.getElementById('currentSongTitle').textContent = 'Pilih Lagu';
+                document.getElementById('songArtist').textContent = '-';
+                document.getElementById('songAlbum').textContent = '-';
+                document.getElementById('songYear').textContent = '-';
+                document.getElementById('albumEmoji').textContent = '🎵';
+                document.getElementById('miniTitle').textContent = 'Pilih Lagu';
+                document.getElementById('miniArtist').textContent = '-';
+                document.getElementById('miniCover').textContent = '🎵';
+            }
+            
+            // Render playlist
+            renderPlaylist();
+            
+            // Event listeners
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Space: Play/Pause
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+                
+                switch(e.key) {
+                    case ' ':
+                        e.preventDefault();
+                        togglePlay();
+                        break;
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        prevSong();
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        nextSong();
+                        break;
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        changeVolume(Math.min(1, AppState.volume + 0.05));
+                        break;
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        changeVolume(Math.max(0, AppState.volume - 0.05));
+                        break;
+                }
+            });
+            
+            // Volume slider event
+            document.getElementById('volumeSlider').addEventListener('input', function() {
+                changeVolume(this.value);
+            });
+            
+            // Show shortcut hint
+            const hint = document.getElementById('shortcutHint');
+            if (hint) {
+                hint.classList.add('show');
+                setTimeout(function() {
+                    hint.classList.remove('show');
+                }, 5000);
+            }
+            
+            // Auto check update (simulasi)
+            setTimeout(function() {
+                console.log('🔄 Auto update check completed');
+            }, 3000);
+            
+            // Close modals on overlay click
+            document.querySelectorAll('.modal-overlay').forEach(function(modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                        this.style.display = 'none';
+                        document.body.style.overflow = '';
+                    }
+                });
+            });
+            
+            console.log('✅ Music Player App initialized!');
+            console.log('📊 State:', AppState);
+            console.log('🎵 Songs:', AppState.songs.length);
+            console.log('🔐 Premium:', AppState.isPremium);
+            console.log('🌓 Theme:', AppState.isDarkTheme ? 'Dark' : 'Light');
+        }
+        
+        // ============================================================ */
+        // BLOK 53: LOAD DEFAULT PLAYLIST                              */
+        // ============================================================ */
+        
+        /**
+         * LOAD DEFAULT PLAYLIST
+         */
+        function loadDefaultPlaylist() {
+            if (AppState.songs.length > 0) {
+                if (!confirm('Playlist saat ini akan diganti. Lanjutkan?')) return;
+            }
+            loadDefaultSongs();
+            showToast('📥 Playlist default dimuat!', 'success');
+        }
+
+        // ============================================================ */
+        // BLOK 54: BUY PREMIUM                                       */
+        // ============================================================ */
+        
+        /**
+         * BUY PREMIUM
+         */
+        function buyPremium() {
+            // Untuk demo, langsung aktivasi
+            // Di production, ini akan redirect ke payment gateway
+            showToast('💳 Mengarahkan ke pembayaran...', 'info');
+            setTimeout(function() {
+                // Simulasi pembayaran berhasil
+                const key = generateLicenseKey();
+                document.getElementById('licenseInput').value = key;
+                activateLicense();
+                closeModal('upgradeModal');
+                showToast('🎉 Selamat! Anda sekarang pengguna Premium!', 'success');
+            }, 1500);
+        }
+
+        // ============================================================ */
+        // BLOK 55: UPDATE FUNCTIONS                                   */
+        // ============================================================ */
+        
+        /**
+         * UPDATE FUNCTIONS
+         */
+        function checkUpdate() {
+            const status = document.getElementById('updateStatus');
+            const progress = document.getElementById('updateProgress');
+            
+            status.innerHTML = '<p style="color:var(--text-secondary);">🔄 Memeriksa update...</p>';
+            progress.classList.add('hidden');
+            document.getElementById('installUpdateBtn').classList.add('hidden');
+            
+            // Simulasi cek update
+            setTimeout(function() {
+                // Simulasi ada update
+                const hasUpdate = Math.random() > 0.5;
+                
+                if (hasUpdate) {
+                    status.innerHTML = '<p style="color:var(--success);">✅ Update tersedia! Versi 1.1.0</p>';
+                    document.getElementById('installUpdateBtn').classList.remove('hidden');
+                    document.getElementById('updateChangelog').classList.remove('hidden');
+                    document.getElementById('changelogContent').innerHTML = `
+                        <ul style="padding-left:20px;color:var(--text-secondary);">
+                            <li>🎚️ Equalizer 10 Band</li>
+                            <li>📊 Audio Visualization</li>
+                            <li>⏰ Sleep Timer</li>
+                            <li>🐛 Perbaikan bug</li>
+                            <li>⚡ Peningkatan performa</li>
+                        </ul>
+                    `;
+                    AppState.updateAvailable = true;
+                    AppState.updateVersion = '1.1.0';
+                } else {
+                    status.innerHTML = '<p style="color:var(--text-secondary);">✅ Aplikasi sudah versi terbaru (v1.0.0)</p>';
+                    document.getElementById('updateChangelog').classList.add('hidden');
+                }
+            }, 2000);
+        }
+        
+        function installUpdate() {
+            const status = document.getElementById('updateStatus');
+            const progress = document.getElementById('updateProgress');
+            const progressFill = document.getElementById('updateProgressFill');
+            const progressText = document.getElementById('updateProgressText');
+            
+            status.innerHTML = '<p style="color:var(--warning);">📥 Mengunduh update...</p>';
+            progress.classList.remove('hidden');
+            document.getElementById('installUpdateBtn').classList.add('hidden');
+            
+            let percent = 0;
+            const interval = setInterval(function() {
+                percent += Math.random() * 8 + 2;
+                if (percent > 100) percent = 100;
+                
+                progressFill.style.width = percent + '%';
+                progressText.textContent = Math.round(percent) + '%';
+                
+                if (percent >= 100) {
+                    clearInterval(interval);
+                    status.innerHTML = '<p style="color:var(--success);">✅ Update berhasil diinstall! Restart aplikasi untuk melihat perubahan.</p>';
+                    showToast('✅ Update berhasil diinstall!', 'success');
+                    
+                    // Simulasi restart
+                    setTimeout(function() {
+                        location.reload();
+                    }, 3000);
+                }
+            }, 150);
+        }
+
+        // ============================================================ */
+        // BLOK 56: FINAL - START APP                                  */
+        // ============================================================ */
+        
+        /**
+         * START APP
+         * Jalankan aplikasi setelah semua siap
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            console.log('🎵 Music Player App v1.0.0 started!');
+            console.log('📖 Shortcuts: Space (Play/Pause), ← → (Prev/Next), ↑ ↓ (Volume)');
+        });
+        
+        // ============================================================ */
+        // PENUTUP BLOK 37-56                                          */
+        // ============================================================ */
+        // Total Baris: 600+ baris JavaScript                         */
+        // ============================================================ -->
+    </script>
+</body>
+</html>
